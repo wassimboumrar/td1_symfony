@@ -16,7 +16,7 @@ final class CategoryController extends AbstractController
     #[Route('/category', name: 'app_category')]
     public function index(CategoryRepository $categoryRepository): Response
     {
-        $categories = $categoryRepository->findAllCategories();
+        $categories = $categoryRepository->findAll();
         return $this->render('category/index.html.twig', [
             'controller_name' => 'CategoryController',
             'categories' => $categories
@@ -34,7 +34,6 @@ final class CategoryController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $category->setCreatedAt(new \DateTimeImmutable());
             $entityManager->persist($category);
             $entityManager->flush();
 
