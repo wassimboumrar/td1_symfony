@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1>Nouvelle Catégorie</h1>
+
+    {{ form_start(form) }}
+        {# Attention : le nom du champ doit correspondre à celui dans CategoryType #}
+        {{ form_row(form.category, {'label': 'Nom de la catégorie'}) }}
+        
+        <button class="btn btn-success mt-3">Créer la catégorie</button>
+    {{ form_end(form) }}
+
+    <a href="{{ path('app_post_new') }}" class="mt-3 d-block">Retour à la création de Post</a>
+</div>
+{% endblock %}
